@@ -1,0 +1,7 @@
+check,passed
+sql_matches_python_exactly,True
+sql_matches_saved_invoice_coverage,True
+four_reporting_buckets,True
+document_total,True
+source_line_total,True
+integer_pence_total,True

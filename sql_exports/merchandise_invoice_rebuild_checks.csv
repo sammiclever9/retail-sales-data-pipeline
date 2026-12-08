@@ -1,0 +1,10 @@
+column,compared_invoices,matches
+invoice_id,23195,True
+transaction_category,23195,True
+source_lines,23195,True
+signed_amount_pence,23195,True
+first_timestamp,23195,True
+last_timestamp,23195,True
+customer_id,23195,True
+country,23195,True
+document_type,23195,True

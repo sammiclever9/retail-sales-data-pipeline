@@ -1,0 +1,33 @@
+stock_code,product_treatment
+AMAZONFEE,Fee or commission
+B,Bad-debt adjustment
+BANK CHARGES,Fee or commission
+C2,Delivery charge
+CRUK,Fee or commission
+D,Discount
+DCGS0003,Special-code merchandise candidate
+DCGS0004,Special-code merchandise candidate
+DCGS0055,Special code - unresolved
+DCGS0057,Special code - unresolved
+DCGS0066P,Special code - unresolved
+DCGS0067,Special code - unresolved
+DCGS0068,Special code - unresolved
+DCGS0069,Special-code merchandise candidate
+DCGS0070,Special-code merchandise candidate
+DCGS0071,Special code - unresolved
+DCGS0072,Special code - unresolved
+DCGS0073,Special code - unresolved
+DCGS0074,Special code - unresolved
+DCGS0076,Special-code merchandise candidate
+DCGSSBOY,Special-code merchandise candidate
+DCGSSGIRL,Special-code merchandise candidate
+DOT,Delivery charge
+GIFT_0001_10,Gift voucher - separate
+GIFT_0001_20,Gift voucher - separate
+GIFT_0001_30,Gift voucher - separate
+GIFT_0001_40,Gift voucher - separate
+GIFT_0001_50,Gift voucher - separate
+M,Manual entry - unresolved
+PADS,Special-code merchandise candidate
+POST,Delivery charge
+S,Samples - separate

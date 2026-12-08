@@ -1,0 +1,4 @@
+customer_id_status,source_lines,signed_amount_pence
+Valid,404879,828666332
+Missing,131586,150604556
+Invalid,0,0

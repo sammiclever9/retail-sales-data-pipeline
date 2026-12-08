@@ -1,0 +1,12 @@
+column,compared_customers,matches
+customer_id,4362,True
+source_lines,4362,True
+positive_lines,4362,True
+cancellation_lines,4362,True
+positive_amount_pence,4362,True
+cancellation_amount_pence,4362,True
+net_merchandise_pence,4362,True
+activity_group,4362,True
+is_purchasing_customer,4362,True
+positive_orders,4362,True
+cancellation_documents,4362,True

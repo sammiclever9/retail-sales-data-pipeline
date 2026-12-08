@@ -1,0 +1,5 @@
+document_type,customer_id_status,documents,source_lines,signed_amount_pence
+Merchandise cancellation document,Missing,39,165,-432085
+Merchandise cancellation document,Valid,3383,8539,-47440333
+Positive merchandise order,Missing,1371,131421,151036641
+Positive merchandise order,Valid,18402,396340,876106665
