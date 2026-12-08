@@ -1,2 +1,96 @@
 # retail-sales-data-pipeline
 Reproducible retail transaction pipeline using Python, DuckDB SQL, Parquet, and Power BI.
+
+## Running the pipeline
+
+Download and extract this repository. Open PowerShell in the project
+folder containing `requirements.txt`, `scripts`, and `sql`.
+
+### 1. Supply the source workbook
+
+Download the Online Retail dataset from the
+[UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/352/online+retail).
+
+Create `data/raw` and place the extracted workbook at:
+
+```text
+data/raw/Online Retail.xlsx
+```
+
+Keep the workbook unchanged. The source workbook and generated Parquet
+file are excluded from Git; the first script regenerates the Parquet file.
+
+### 2. Set up Python
+
+Run these commands once for a new project copy:
+
+```powershell
+# Create the local environment.
+python -m venv .venv
+
+# Install the recorded dependencies.
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+These commands use the environment directly; activation is unnecessary.
+
+### 3. Run the four scripts in order
+
+Run each command separately. Continue only after the preceding script
+finishes without an error.
+
+```powershell
+# Audit the workbook and build Python tables and Parquet.
+.\.venv\Scripts\python.exe scripts\01_inspect_workbook.py
+
+# Compare invoice coverage between Python and SQL.
+.\.venv\Scripts\python.exe scripts\02_duckdb_invoice_summary.py
+
+# Rebuild invoices from Parquet and compare every field.
+.\.venv\Scripts\python.exe scripts\03_rebuild_invoices_sql.py
+
+# Rebuild customers from SQL invoices and verify coverage.
+.\.venv\Scripts\python.exe scripts\04_rebuild_customers_sql.py
+```
+
+The SQL queries are executed by the Python scripts. A separate DuckDB
+application or cloud account is unnecessary.
+
+### 4. Check the outputs
+
+The pipeline regenerates:
+
+- Python reporting tables in `results/`.
+- Product-code treatment mapping in `metadata/`.
+- Eligible merchandise lines in `data/processed/merchandise_lines.parquet`.
+- SQL reporting tables and comparison evidence in `sql_exports/`.
+
+Expected reconciliation results include:
+
+- 536,465 eligible merchandise lines.
+- 23,195 merchandise documents: 19,773 positive orders and
+  3,422 cancellation documents.
+- 4,362 identified customers.
+- Exact Python-versus-SQL matches across nine invoice fields and
+  eleven customer fields.
+
+Amounts are stored as integer pence for exact reconciliation. Exact
+repeated source rows remain included under the primary reporting rules.
+
+### Missing customer IDs and cancellation documents
+
+Missing customer IDs remain included in merchandise totals but are
+excluded from the one-row-per-customer table. Their coverage is reported
+separately, including in
+`sql_exports/missing_id_invoice_coverage_sql.csv`.
+
+Customer-linked net merchandise amount is 828,666,332 pence. The separate
+missing-ID amount is 150,604,556 pence. Together they reconcile to
+979,270,888 pence (£9,792,708.88).
+
+Positive orders and cancellation documents remain separate throughout.
+Cancellation documents are not counted as positive purchase orders.
+
+See the [reporting rules](metadata/reporting-rules.md) and
+[Python-versus-SQL validation](metadata/python-sql-validation.md)
+for definitions, checks, and limitations.
