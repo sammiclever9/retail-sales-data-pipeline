@@ -94,3 +94,21 @@ Cancellation documents are not counted as positive purchase orders.
 See the [reporting rules](metadata/reporting-rules.md) and
 [Python-versus-SQL validation](metadata/python-sql-validation.md)
 for definitions, checks, and limitations.
+
+## Fresh-download verification
+
+A fresh-download run reproduced all eleven published reporting and SQL
+CSVs exactly. Missing customer IDs and cancellation documents remained
+separate. See the [validation record](metadata/fresh-download-validation.md).
+
+To repeat the comparison, preserve the downloaded `results/*.csv` and
+`sql_exports/*.csv` in `.verification/published/results/` and
+`.verification/published/sql_exports/` before running the four scripts.
+
+After completing the pipeline, run:
+
+```powershell
+# Compare regenerated CSVs with the preserved published copies.
+.\.venv\Scripts\python.exe scripts\verify_fresh_download.py
+
+
