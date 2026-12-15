@@ -140,3 +140,7 @@ IDs are excluded from customer counts but remain included in merchandise
 totals. The repeat-order percentage describes the recorded period and
 is not a retention rate.
 
+[Download the Power BI report](dashboard/retail-sales-dashboard.pbix)
+
+Open the downloaded file in Power BI Desktop. Its CSV source paths must
+be reconnected to your local project folder before refreshing.
