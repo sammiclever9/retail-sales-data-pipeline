@@ -110,5 +110,33 @@ After completing the pipeline, run:
 ```powershell
 # Compare regenerated CSVs with the preserved published copies.
 .\.venv\Scripts\python.exe scripts\verify_fresh_download.py
+```
 
+## Power BI dashboard
+
+### Merchandise overview
+
+![Merchandise overview dashboard](figures/retail-merchandise-overview.png)
+
+Merchandise amounts and document counts respond to the document-date
+slicer. Positive orders and signed cancellation amounts are shown
+separately. December 2011 includes records through December 9 only.
+
+**Missing customer IDs — separate coverage:** The missing-ID cards show
+subsets already included in merchandise totals. Their full-period net
+merchandise amount is £1,506,045.56.
+
+### Customer activity
+
+![Customer activity dashboard](figures/retail-customer-activity.png)
+
+Full-period identified-customer reporting shows 4,334 purchasing
+customers, including 2,829 with at least two positive orders (65.27%).
+Cancellation documents do not count as positive orders. These customer
+summaries do not respond to the merchandise page's date slicer.
+
+**Missing customer IDs — separate coverage:** Documents without customer
+IDs are excluded from customer counts but remain included in merchandise
+totals. The repeat-order percentage describes the recorded period and
+is not a retention rate.
 
