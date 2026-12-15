@@ -112,6 +112,10 @@ After completing the pipeline, run:
 .\.venv\Scripts\python.exe scripts\verify_fresh_download.py
 ```
 
+The tested Python version, platform, and installed packages are recorded
+in the [Python environment record](metadata/python-environment.txt).
+
+
 ## Power BI dashboard
 
 ### Merchandise overview
